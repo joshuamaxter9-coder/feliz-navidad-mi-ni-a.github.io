@@ -1,0 +1,229 @@
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4e8ff;
+    color: #5b3b7a;
+    overflow-x: hidden;
+}
+
+/* ANIMACIÓN TEXTO */
+.typewriter {
+    font-size: 2.2rem;
+    color: #7c4db4;
+    width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #b085db;
+    animation: escribir 4s steps(40) forwards, parpadeo 0.8s infinite;
+}
+
+@keyframes escribir {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes parpadeo {
+    0%,100% { border-color: transparent; }
+    50% { border-color: #b085db; }
+}
+
+/* NIEVE */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    animation: caerNieve linear infinite;
+    z-index: 9999;
+}
+
+@keyframes caerNieve {
+    from { transform: translateY(-10vh); }
+    to { transform: translateY(110vh); }
+}
+
+/* NAVBAR */
+.navbar {
+    background: #d8c5ff;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 40px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #6a4aa3;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    transform: scale(1.2);
+    color: #b886f9;
+}
+
+/* HEADER */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.sub {
+    margin-top: 20px;
+    font-size: 1.3rem;
+    color: #9769c9;
+}
+
+/* MENSAJES */
+.mensajes {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.mensaje-tarjeta {
+    width: 85%;
+    margin: 35px auto;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.6);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    backdrop-filter: blur(6px);
+}
+
+.mensaje-especial {
+    padding: 45px;
+}
+
+.pastel1 { background: #ffcbf6; }
+.pastel2 { background: #fed7ff; }
+.pastel3 { background: #e3baf0; }
+.pastel4 { background: #ffdff7; }
+
+/* GALERÍA */
+.grid-galeria {
+    width: 95%;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    justify-content: center;
+}
+
+.grid-galeria img {
+    width: 260px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    transform: rotate(var(--r));
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: flotando 3s infinite alternate ease-in-out;
+}
+
+.grid-galeria img:nth-child(odd) { --r: -7deg; }
+.grid-galeria img:nth-child(even) { --r: 6deg; }
+
+@keyframes flotando {
+    from { transform: translateY(0) rotate(var(--r)); }
+    to { transform: translateY(-12px) rotate(var(--r)); }
+}
+
+/* SORPRESA */
+.sorpresa-oculta {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.caja-sorpresa {
+    background: #fff1ff;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 420px;
+    text-align: center;
+}
+
+.imagen-sorpresa {
+    width: 280px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* BOTONES */
+.btn-cerrar,
+.btn-musica {
+    padding: 12px 30px;
+    background: #caa6ff;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-cerrar:hover,
+.btn-musica:hover {
+    transform: scale(1.1);
+    background: #b27efc;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background: #c5b4e7;
+}
+.grid-galeria img {
+    cursor: pointer;
+}
+/* VISOR DE FOTOS (LIGHTBOX) */
+.visor-oculto {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}
+
+.visor-oculto img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: zoomIn 0.4s ease;
+}
+
+.cerrar {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

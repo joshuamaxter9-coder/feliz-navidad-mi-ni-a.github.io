@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad, mi niña preciosa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<!-- VISOR DE FOTOS -->
+<div id="visor" class="visor-oculto" onclick="cerrarVisor()">
+    <span class="cerrar">✖</span>
+    <img id="imagen-grande">
+</div>
+
+<body>
+
+<!-- NIEVE SIN IMÁGENES -->
+<script>
+    for (let i = 0; i < 50; i++) {
+        let flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.innerHTML = "❄";
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.animationDuration = (5 + Math.random() * 10) + "s";
+        flake.style.opacity = Math.random();
+        flake.style.fontSize = (10 + Math.random() * 25) + "px";
+        document.body.appendChild(flake);
+    }
+</script>
+
+<!-- MÚSICA -->
+<audio id="musica" loop>
+    <source src="cups.mp3.mp3" type="audio/mp3">
+</audio>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#mensajes">Mensajes</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#" onclick="mostrarSorpresa()">🎁 Sorpresa</a></li>
+    </ul>
+</nav>
+
+<!-- BOTÓN MÚSICA -->
+<button class="btn-musica" onclick="reproducirMusica()">🎵 Reproducir música</button>
+
+<!-- HEADER -->
+<header class="hero" id="inicio">
+    <h1 class="typewriter">Feliz Navidad, mi niña preciosa 💜✨</h1>
+    <p class="sub">Eres la magia más bonita de mi mundo.</p>
+</header>
+
+<!-- MENSAJES -->
+<section class="mensajes" id="mensajes">
+    <h2>💜 Mensajes para ti 💜</h2>
+
+    <div class="mensaje-tarjeta pastel1">
+        <p>es mi niña preciosa y nadie cambiara eso mi amor.</p>
+    </div>
+
+    <div class="mensaje-tarjeta pastel2">
+        <p>Gracias por ser la luz, magia y paz en mi vida.</p>
+    </div>
+
+    <div class="mensaje-tarjeta pastel3">
+        <p>Hola soy yo tu niño que conociste hace mas de dos años y casi dos mese jaja muak este es un mensajito para ute mi amor y espero que le guste</p>
+    </div>
+
+    <div class="mensaje-tarjeta pastel4 mensaje-especial">
+        <h3>✨ Mensaje especial para mi niña✨</h3>
+        <p>Desde un shipeo asta pasar el tiempo juntos y ver una pelicula con su hermana son unas de las millones de momentos que he disfrutado quiero agradecerle por aparecer de la nada en mi vida y ser la rosa mas grande y brillante de mi mente nublada , gracias por enseñarme lo que es tener a alguien , gracias por acerme conocer el amor , gracias por ser aquella que se rie conmigo asta cuando no deberia porque le hago molestar jaja muak y asi la lista no acabara jajaj , en pocas palabras GRACIAS por ser mi persona favorita y feliz navidad jaja ahora vea nuestras fotos y despues vaya a la sorpresa muakk.</p>
+    </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" id="galeria">
+    <h2>📸 Nuestros Momentos</h2>
+    <div class="grid-galeria">
+        <img src="imagenes/salida.jpeg" onclick="abrirVisor(this)">
+        <img src="imagenes/mi chiquita.jpeg" onclick="abrirVisor(this)">
+        <img src="imagenes/corazoncito.jpeg" onclick="abrirVisor(this)">
+        <img src="imagenes/fotito.jpeg" onclick="abrirVisor(this)">
+        <img src="imagenes/lo do.jpeg" onclick="abrirVisor(this)">
+        <img src="imagenes/lucaa.jpeg" onclick="abrirVisor(this)">
+    </div>
+</section>
+
+<!-- SORPRESA -->
+<div id="sorpresa" class="sorpresa-oculta">
+    <div class="caja-sorpresa">
+        <h2>🎁 Sorpresa 🎁</h2>
+
+        <img src="imagenes/snoopy.jpeg" class="imagen-sorpresa">
+
+        <p class="texto-sorpresa">
+            Abra el regalito 💜 es algo pequeño pero es con amor✨
+        </p>
+
+        <button onclick="cerrarSorpresa()" class="btn-cerrar">Cerrar</button>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Con amor para ti 💜</p>
+</footer>
+
+<!-- SCRIPT FINAL -->
+<script>
+    function mostrarSorpresa() {
+        document.getElementById("sorpresa").style.display = "flex";
+    }
+
+    function cerrarSorpresa() {
+        document.getElementById("sorpresa").style.display = "none";
+    }
+
+    function reproducirMusica() {
+        const audio = document.getElementById("musica");
+        audio.play();
+    }
+</script>
+<script>
+    function mostrarSorpresa() {
+        document.getElementById("sorpresa").style.display = "flex";
+    }
+
+    function cerrarSorpresa() {
+        document.getElementById("sorpresa").style.display = "none";
+    }
+
+    function reproducirMusica() {
+        document.getElementById("musica").play();
+    }
+
+    function abrirVisor(img) {
+        document.getElementById("imagen-grande").src = img.src;
+        document.getElementById("visor").style.display = "flex";
+    }
+
+    function cerrarVisor() {
+        document.getElementById("visor").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
